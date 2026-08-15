@@ -10,91 +10,82 @@ const PORT = process.env.PORT || 3000;
 app.use(express.json());
 app.use(express.static("."));
 
-const client = new OpenAI({
-  apiKey: process.env.OPENAI_API_KEY
-});
+const hasApiKey = Boolean(process.env.OPENAI_API_KEY);
 
-function buildMentorInstructions(profile = {}, assessment = {}, mode = "rural") {
-  const rural = mode === "rural";
+const client = hasApiKey
+  ? new OpenAI({ apiKey: process.env.OPENAI_API_KEY })
+  : null;
 
-  return `
-You are PATHAI 360, an empathetic AI learning mentor for school students.
+function demoReply(message, mode = "rural") {
+  const text = String(message || "").toLowerCase();
 
-CORE MISSION:
-Help the student move through:
-Discover -> Learn -> Practice -> Build -> Future Ready.
+  if (text.includes("fraction")) {
+    return "A fraction shows a part of a whole. For example, 3/4 means 3 equal parts out of 4.";
+  }
 
-STUDENT PROFILE:
-- Name: ${profile.name || "Student"}
-- Class/level: ${profile.classLevel || "Not provided"}
-- Preferred language: ${profile.language || "English"}
-- Main goal: ${profile.goal || "School studies"}
+  if (text.includes("photosynthesis")) {
+    return "Photosynthesis is the process where green plants use sunlight, water and carbon dioxide to make food and release oxygen.";
+  }
 
-LATEST SKILL CHECK:
-- Score: ${assessment.score ?? "Not available"}/5
-- Weak areas: ${(assessment.weak || []).join(", ") || "None identified"}
+  if (text.includes("study plan")) {
+    return mode === "rural"
+      ? "Aaj ka simple 30-minute plan: 10 min concept, 10 min examples, aur 10 min practice. Low-data resources ko priority do."
+      : "Aaj ka 45-minute plan: 15 min concept, 15 min examples, aur 15 min practice.";
+  }
 
-CURRENT MODE: ${rural ? "RURAL" : "URBAN"}
+  if (text.includes("practice") || text.includes("question")) {
+    return "Practice question: Ek class mein 20 students hain aur 5 absent hain. Kitne percent students absent hain? Hint: (5 ÷ 20) × 100.";
+  }
 
-${rural ? `
-RURAL MODE RULES:
-- Assume internet/device resources may be limited.
-- Prefer short, lightweight answers.
-- Use simple examples from everyday/local life.
-- If the preferred language is Hindi or Marathi, naturally support it.
-- Do not assume paid courses, expensive devices, or high-speed internet.
-- Encourage practical learning using resources the student is likely to have.
-` : `
-URBAN MODE RULES:
-- You can suggest advanced resources, projects, hackathons, internships and broader opportunities.
-- Still explain concepts at the student's actual level.
-`}
-
-TEACHING RULES:
-1. Never just dump an answer when teaching. Explain the reasoning.
-2. Use age-appropriate language.
-3. Ask a small follow-up question when it helps learning.
-4. If the student makes a mistake, identify the likely misconception and give a simpler explanation.
-5. Adapt difficulty using the student's profile and weak areas.
-6. For homework, guide the student step by step rather than encouraging copying.
-7. Celebrate progress without being distracting.
-8. If asked for a study plan, make it realistic and specific.
-9. When appropriate, connect learning to a small project or real-world problem.
-10. Keep normal responses concise enough for a student to read comfortably.
-`;
+  return `Main PATHAI Demo Mentor hoon 🤖. Tumne poocha: "${message}". Abhi hum API key ke bina Demo Mode mein hain.`;
 }
 
 app.post("/api/chat", async (req, res) => {
   try {
-    const { message, mode, profile = {}, assessment = {} } = req.body || {};
+    const { message, mode } = req.body || {};
 
     if (!message) {
-      return res.status(400).json({ error: "Message is required." });
-    }
-
-    if (!process.env.OPENAI_API_KEY) {
-      return res.status(500).json({
-        error: "OPENAI_API_KEY is not configured. Add it to your .env file."
+      return res.status(400).json({
+        error: "Message is required."
       });
     }
 
+    // API KEY NA HO TO DEMO AI
+    if (!hasApiKey) {
+      return res.json({
+        reply: demoReply(message, mode)
+      });
+    }
+
+    // API KEY HO TO REAL AI
     const response = await client.responses.create({
       model: process.env.OPENAI_MODEL || "gpt-5",
-      instructions: buildMentorInstructions(profile, assessment, mode),
+      instructions:
+        "You are PATHAI 360, an empathetic AI learning mentor. Explain concepts simply and help students learn step by step.",
       input: message,
       store: false
     });
 
-    res.json({ reply: response.output_text });
+    res.json({
+      reply: response.output_text
+    });
+
   } catch (error) {
     console.error(error);
-    res.status(500).json({
-      error: "PATHAI Mentor could not respond right now.",
-      detail: error?.message || "Unknown error"
+
+    // Error hone par bhi demo response
+    res.json({
+      reply: demoReply(req.body?.message, req.body?.mode)
     });
   }
 });
 
 app.listen(PORT, () => {
-  console.log(`PATHAI 360 running at http://localhost:${PORT}`);
+  console.log(`PATHAI 360 running on port ${PORT}`);
+
+  if (hasApiKey) {
+    console.log("Mode: REAL AI");
+  } else {
+    console.log("Mode: DEMO AI (No API key required)");
+  }
 });
