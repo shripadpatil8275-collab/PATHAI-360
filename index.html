@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PATHAI 360 — AI Learning Mentor</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">🚀</div>
+      <div>
+        <h1>PATHAI <span>360</span></h1>
+        <p>Your AI learning mentor</p>
+      </div>
+    </div>
+    <div class="status" id="connectionStatus">● Online</div>
+  </header>
+
+  <main class="app-shell">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">DISCOVER • LEARN • BUILD</p>
+        <h2>One mentor. Your complete learning journey.</h2>
+        <p class="hero-text">
+          PATHAI 360 adapts learning to the student's environment, level and goals —
+          from basic concepts to future opportunities.
+        </p>
+      </div>
+      <div class="mode-card">
+        <span>Learning mode</span>
+        <div class="mode-switch">
+          <button class="mode active" data-mode="rural">🌾 Rural</button>
+          <button class="mode" data-mode="urban">🏙️ Urban</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="dashboard-grid">
+      <aside class="sidebar">
+        <button class="nav-item" data-section="profile">👤 My Profile</button>
+<button class="nav-item" data-section="assessment">📝 Skill Check</button>
+<button class="nav-item active" data-section="mentor">🤖 AI Mentor</button>
+        <button class="nav-item" data-section="roadmap">🗺️ My Roadmap</button>
+        <button class="nav-item" data-section="progress">📈 Progress</button>
+        <button class="nav-item" data-section="opportunities">🌟 Opportunities</button>
+      </aside>
+
+      <section class="content">
+
+        <div class="section-view" id="profile">
+          <div class="section-heading">
+            <div><p class="eyebrow">START HERE</p><h3>Tell PATHAI about you</h3></div>
+            <span class="badge">Student Profile</span>
+          </div>
+          <form id="profileForm" class="profile-form">
+            <label>Name<input id="studentName" required placeholder="Your name"></label>
+            <label>Class / level<select id="studentClass" required>
+              <option value="">Select</option><option>Class 6</option><option>Class 7</option>
+              <option>Class 8</option><option>Class 9</option><option>Class 10</option>
+              <option>Class 11</option><option>Class 12</option><option>Beginner / Other</option>
+            </select></label>
+            <label>Learning language<select id="language">
+              <option>English</option><option>Hindi</option><option>Marathi</option>
+            </select></label>
+            <label>Main goal<select id="goal">
+              <option>School studies</option><option>Exam preparation</option>
+              <option>Problem solving</option><option>Technology / coding</option><option>Career skills</option>
+            </select></label>
+            <button class="primary-btn" type="submit">Create My Learning Profile →</button>
+          </form>
+        </div>
+
+        <div class="section-view" id="assessment">
+          <div class="section-heading">
+            <div><p class="eyebrow">DISCOVER</p><h3>Quick skill check</h3>
+            <p class="subtext">Answer five questions so PATHAI can find where you should start.</p></div>
+            <span class="badge" id="assessmentScore">0 / 5</span>
+          </div>
+          <div id="quiz"></div>
+          <button class="primary-btn" id="finishAssessment">Analyze My Answers →</button>
+          <div id="assessmentResult" class="result-box hidden"></div>
+        </div>
+
+        <div class="section-view active" id="mentor">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">SAME AI MENTOR</p>
+              <h3>What do you want to learn today?</h3>
+            </div>
+            <span class="badge" id="modeBadge">Rural Mode</span>
+          </div>
+
+          <div class="quick-actions">
+            <button data-prompt="Explain fractions in a simple way">📚 Explain a topic</button>
+            <button data-prompt="Give me a practice question">🧠 Practice</button>
+            <button data-prompt="Make me a study plan">🗓️ Study plan</button>
+          </div>
+
+          <div class="chat-box" id="chatBox">
+            <div class="message ai">
+              <div class="avatar">🤖</div>
+              <div class="bubble">
+                <strong>PATHAI Mentor</strong>
+                <p>Namaste! 👋 I'm your learning mentor. Tell me what you're studying, and I'll help you learn step by step.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="input-row">
+            <button class="icon-btn" id="voiceBtn" title="Voice input">🎙️</button>
+            <input id="messageInput" type="text" placeholder="Ask your mentor anything...">
+            <button class="send-btn" id="sendBtn">Send ➜</button>
+          </div>
+          <p class="hint">Tip: Try “Explain photosynthesis simply” or “Give me a Class 7 maths question”.</p>
+        </div>
+
+        <div class="section-view" id="roadmap">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">PERSONALIZED PATH</p>
+              <h3>My learning roadmap</h3>
+            </div>
+          </div>
+          <div class="roadmap">
+            <div class="road active-step"><span>1</span><div><b>Discover</b><p>Take a quick assessment to find your strengths and gaps.</p></div></div>
+            <div class="road"><span>2</span><div><b>Learn</b><p>Study concepts with simple explanations and examples.</p></div></div>
+            <div class="road"><span>3</span><div><b>Practice</b><p>Answer adaptive questions based on your mistakes.</p></div></div>
+            <div class="road"><span>4</span><div><b>Build</b><p>Apply your knowledge through mini projects.</p></div></div>
+            <div class="road"><span>5</span><div><b>Future Ready</b><p>Discover opportunities that match your skills.</p></div></div>
+          </div>
+        </div>
+
+        <div class="section-view" id="progress">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">YOUR GROWTH</p>
+              <h3>Learning progress</h3>
+            </div>
+          </div>
+          <div class="progress-cards">
+            <div class="stat"><span>Overall progress</span><strong>64%</strong><div class="progress"><i style="width:64%"></i></div></div>
+            <div class="stat"><span>Topics completed</span><strong>12</strong><p>of 20 topics</p></div>
+            <div class="stat"><span>Practice streak</span><strong>7 🔥</strong><p>days</p></div>
+          </div>
+          <div class="skills">
+            <h4>Skill map</h4>
+            <div class="skill"><span>Mathematics</span><div class="progress"><i style="width:72%"></i></div><b>72%</b></div>
+            <div class="skill"><span>Science</span><div class="progress"><i style="width:58%"></i></div><b>58%</b></div>
+            <div class="skill"><span>English</span><div class="progress"><i style="width:81%"></i></div><b>81%</b></div>
+          </div>
+        </div>
+
+        <div class="section-view" id="opportunities">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">FUTURE READY</p>
+              <h3>Opportunities for you</h3>
+            </div>
+          </div>
+          <div class="opportunity-grid" id="opportunityGrid">
+            <article><span>🏆</span><h4>Beginner Hackathon</h4><p>Build a simple technology solution with your new skills.</p><button>Explore</button></article>
+            <article><span>💼</span><h4>Free Internship Path</h4><p>Explore beginner-friendly learning and internship opportunities.</p><button>Explore</button></article>
+            <article><span>🛠️</span><h4>Mini Project</h4><p>Build a practical project based on a local community problem.</p><button>Start</button></article>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer>
+    <span>PATHAI 360</span> • Built for inclusive, personalized learning
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

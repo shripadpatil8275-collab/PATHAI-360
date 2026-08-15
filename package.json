@@ -1,0 +1,16 @@
+{
+  "name": "pathai-360",
+  "version": "0.4.0",
+  "private": true,
+  "type": "module",
+  "description": "PATHAI 360 AI learning mentor",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.6.1",
+    "express": "^5.1.0",
+    "openai": "^5.0.0"
+  }
+}
